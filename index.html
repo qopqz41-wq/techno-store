@@ -3,10 +3,185 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TECHNO Store</title>
+    <meta name="theme-color" content="#101114">
+    <meta name="description" content="Smartfon, noutbuk va texnika mahsulotlarini qulay narxlarda xarid qiling.">
+    <title>TECHNO — Zamonaviy texnika do‘koni</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>TECHNO Store</h1>
-    <p>Do'konimizga xush kelibsiz!</p>
+    <div class="topline">Toshkent bo‘ylab bepul yetkazib berish <span>·</span> 1 yillik kafolat</div>
+    <header class="site-header">
+        <a class="brand" href="#" aria-label="TECHNO bosh sahifa"><span class="brand-mark">T</span> TECHNO<span class="brand-dot">.</span></a>
+        <nav class="main-nav" aria-label="Asosiy navigatsiya">
+            <a href="#catalog">Katalog</a>
+            <a href="#advantages">Afzalliklar</a>
+            <a href="#footer">Aloqa</a>
+            <button class="admin-nav-button" id="open-admin" type="button">Admin</button>
+        </nav>
+        <div class="header-actions">
+            <button class="mobile-admin-button" id="open-admin-mobile" type="button" aria-label="Admin panelni ochish">A</button>
+            <label class="search-box">
+                <span aria-hidden="true">⌕</span>
+                <input id="search-input" type="search" placeholder="Mahsulot qidirish..." aria-label="Mahsulot qidirish">
+                <kbd>/</kbd>
+            </label>
+            <button class="cart-trigger" id="open-cart" type="button" aria-label="Savatchani ochish">
+                <span aria-hidden="true">▱</span><span class="cart-label">Savatcha</span><span class="cart-count" id="cart-count">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-copy">
+                <span class="eyebrow"><span class="eyebrow-dot"></span> TEXNOLOGIYA — YANADA YAQIN</span>
+                <h1>Kelajakni<br>bugun <span>tanlang.</span></h1>
+                <p>Eng so‘nggi smartfonlar, qudratli noutbuklar va kundalik hayot uchun aqlli qurilmalar — barchasi bir joyda.</p>
+                <a class="primary-button" href="#catalog">Katalogni ko‘rish <span aria-hidden="true">↗</span></a>
+                <div class="hero-proof"><div class="proof-avatars"><span>AK</span><span>MI</span><span>SB</span></div><div><strong>2 400+</strong><small>mamnun xaridor</small></div><span class="proof-stars">★★★★★</span></div>
+            </div>
+            <div class="hero-art" aria-label="Smartfon va naushniklar tasviri">
+                <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+                <div class="hero-glow"></div>
+                <img class="hero-phone" src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Zamonaviy smartfon">
+                <div class="floating-note"><span class="note-icon">✦</span><span><strong>Yangi kelgan</strong><small>iPhone 16 Pro</small></span><span class="note-arrow">↗</span></div>
+                <div class="hero-caption"><span>01 / 04</span><span class="caption-line"></span><span>YANGI AVLOD QURILMALARI</span></div>
+            </div>
+            <div class="hero-index">EST. 2024 &nbsp; / &nbsp; TASHKENT</div>
+        </section>
+
+        <section class="benefits" id="advantages" aria-label="Do‘kon afzalliklari">
+            <div class="benefit"><span class="benefit-icon">↗</span><span><strong>Tez yetkazib berish</strong><small>24 soat ichida eshigingizgacha</small></span></div>
+            <div class="benefit"><span class="benefit-icon">◇</span><span><strong>Rasmiy kafolat</strong><small>Har bir mahsulotga 12 oy</small></span></div>
+            <div class="benefit"><span class="benefit-icon">₿</span><span><strong>Qulay to‘lov</strong><small>Bo‘lib to‘lash imkoniyati</small></span></div>
+            <div class="benefit"><span class="benefit-icon">♡</span><span><strong>Ishonchli tanlov</strong><small>Faqat original mahsulotlar</small></span></div>
+        </section>
+
+        <section class="catalog-section" id="catalog">
+            <div class="section-heading">
+                <div><span class="eyebrow section-eyebrow">BIZNING KATALOG</span><h2>O‘zingizga mosini <span>toping.</span></h2></div>
+                <p>Sevimli qurilmangizni tanlang,<br>qolganini biz hal qilamiz.</p>
+            </div>
+            <div class="catalog-toolbar">
+                <div class="category-list" id="category-list" aria-label="Mahsulot turini tanlang">
+                    <button class="category-button active" type="button" data-category="all">Barchasi</button>
+                    <button class="category-button" type="button" data-category="phone">Smartfonlar</button>
+                    <button class="category-button" type="button" data-category="laptop">Noutbuklar</button>
+                    <button class="category-button" type="button" data-category="computer">Kompyuterlar</button>
+                    <button class="category-button" type="button" data-category="accessory">Aksessuarlar</button>
+                </div>
+                <label class="sort-control">Saralash
+                    <select id="sort-select" aria-label="Mahsulotlarni saralash">
+                        <option value="featured">Tavsiya etilgan</option>
+                        <option value="price-asc">Narx: arzondan qimmatga</option>
+                        <option value="price-desc">Narx: qimmatdan arzonga</option>
+                        <option value="name">Nomi bo‘yicha</option>
+                    </select>
+                </label>
+            </div>
+            <div class="catalog-status" id="catalog-status" role="status" hidden></div>
+            <div class="product-grid" id="product-grid" aria-live="polite"></div>
+            <div class="empty-state" id="empty-state" hidden>
+                <span>⌕</span><h3>Mahsulot topilmadi</h3><p>Qidiruv so‘zini yoki tanlangan bo‘limni o‘zgartirib ko‘ring.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer">
+        <a class="brand" href="#"><span class="brand-mark">T</span> TECHNO<span class="brand-dot">.</span></a>
+        <p>Texnologiya sizga xizmat qilsin.</p>
+        <span>© 2026 TECHNO. Barcha huquqlar himoyalangan.</span>
+    </footer>
+
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Savatcha" aria-hidden="true">
+        <div class="drawer-heading"><div><span class="eyebrow section-eyebrow">XARIDLAR</span><h2>Savatcha <span id="drawer-item-count">(0)</span></h2></div><button class="icon-button" id="close-cart" type="button" aria-label="Savatchani yopish">×</button></div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-empty" id="cart-empty"><span>▱</span><strong>Savatchangiz hozircha bo‘sh</strong><p>Yoqtirgan mahsulotlaringizni shu yerga qo‘shing.</p><button class="text-button" id="continue-shopping" type="button">Xaridni davom ettirish →</button></div>
+        <div class="cart-summary" id="cart-summary" hidden><div class="summary-row"><span>Mahsulotlar</span><strong id="cart-subtotal">0 so‘m</strong></div><div class="summary-row"><span>Yetkazib berish</span><strong>Bepul</strong></div><div class="summary-total"><span>Jami</span><strong id="cart-total">0 so‘m</strong></div><button class="checkout-button" id="checkout-button" type="button">Buyurtma berish <span>↗</span></button><small>Buyurtma berish hozircha demo rejimida.</small></div>
+    </aside>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <div class="admin-backdrop" id="admin-backdrop"></div>
+    <section class="admin-panel" id="admin-panel" aria-label="Admin panel" aria-hidden="true">
+        <header class="admin-header">
+            <div>
+                <span class="eyebrow section-eyebrow">BOSHQARUV PANELI</span>
+                <h2>TECHNO <span>Admin</span></h2>
+            </div>
+            <button class="icon-button" id="close-admin" type="button" aria-label="Admin panelni yopish">×</button>
+        </header>
+
+        <div class="admin-login" id="admin-login">
+            <div class="admin-login-icon">T</div>
+            <h3>Admin tizimiga kirish</h3>
+            <p>Supabase autentifikatsiyasiga ulangan admin hisobingiz bilan kiring.</p>
+            <form id="admin-login-form">
+                <label>Email
+                    <input id="admin-email" type="email" autocomplete="email" required placeholder="admin@example.com">
+                </label>
+                <label>Parol
+                    <input id="admin-password" type="password" autocomplete="current-password" required placeholder="••••••••">
+                </label>
+                <button class="admin-primary-button" type="submit">Tizimga kirish <span>→</span></button>
+            </form>
+        </div>
+
+        <div class="admin-dashboard" id="admin-dashboard" hidden>
+            <div class="admin-toolbar">
+                <div>
+                    <strong>Mahsulotlar</strong>
+                    <small id="admin-product-count">0 ta mahsulot</small>
+                </div>
+                <div class="admin-toolbar-actions">
+                    <button class="admin-secondary-button" id="admin-signout" type="button">Chiqish</button>
+                    <button class="admin-primary-button compact" id="show-product-form" type="button">+ Yangi mahsulot</button>
+                </div>
+            </div>
+
+            <div class="admin-form-wrap" id="admin-form-wrap" hidden>
+                <div class="admin-form-heading">
+                    <strong id="admin-form-title">Yangi mahsulot</strong>
+                    <button class="icon-button small" id="hide-product-form" type="button" aria-label="Formani yopish">×</button>
+                </div>
+                <form id="admin-product-form" class="admin-product-form">
+                    <input id="product-id" type="hidden">
+                    <label>Nomi <input id="product-name" type="text" required></label>
+                    <label>Model / xususiyat <input id="product-model" type="text"></label>
+                    <label>Bo‘lim
+                        <select id="product-category" required>
+                            <option value="phone">Smartfon</option>
+                            <option value="laptop">Noutbuk</option>
+                            <option value="computer">Kompyuter</option>
+                            <option value="accessory">Aksessuar</option>
+                        </select>
+                    </label>
+                    <label>Narxi <input id="product-price" type="number" min="0" step="1" required></label>
+                    <label class="wide">Rasm URL <input id="product-image" type="url"></label>
+                    <label class="wide">Tavsif <textarea id="product-description" rows="3"></textarea></label>
+                    <label class="active-check wide"><input id="product-active" type="checkbox" checked> Katalogda ko‘rsatilsin</label>
+                    <div class="admin-form-actions wide">
+                        <button class="admin-secondary-button" id="cancel-product-form" type="button">Bekor qilish</button>
+                        <button class="admin-primary-button compact" type="submit">Saqlash</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead><tr><th>Mahsulot</th><th>Bo‘lim</th><th>Narx</th><th>Holat</th><th>Amallar</th></tr></thead>
+                    <tbody id="admin-product-list"></tbody>
+                </table>
+                <div class="admin-empty" id="admin-empty" hidden>Hozircha mahsulot yo‘q.</div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
